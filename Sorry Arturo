@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perdón Arturo</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#ffe6e6;
+    margin-top:80px;
+}
+
+h1{
+    color:#d63384;
+    font-size:40px;
+}
+
+p{
+    font-size:22px;
+    color:#444;
+}
+
+button{
+    padding:12px 25px;
+    font-size:22px;
+    margin:15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#si{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#999;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Perdón Arturo 🥺</h1>
+<p>De verdad lo siento, no quería lastimarte.</p>
+<p>¿Me perdonas?</p>
+
+<button id="si" onclick="gracias()">Sí</button>
+<button id="no" onclick="hacerPequeno()">No</button>
+
+<script>
+let tamaño = 22;
+
+function hacerPequeno(){
+    const no = document.getElementById("no");
+    const si = document.getElementById("si");
+
+    tamaño += 8;
+    si.style.fontSize = tamaño + "px";
+
+    let actual = parseFloat(window.getComputedStyle(no).fontSize);
+    no.style.fontSize = (actual - 3) + "px";
+}
+
+function gracias(){
+    document.body.innerHTML = `
+        <h1>Gracias Arturo ❤️</h1>
+        <p>Prometo hacerlo mejor.</p>
+    `;
+}
+</script>
+
+</body>
+</html>
